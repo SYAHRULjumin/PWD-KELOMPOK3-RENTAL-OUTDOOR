@@ -1,5 +1,5 @@
 <?php
-$nama_user = $_SESSION['nama_lengkap'] ?? $_SESSION['nama'] ?? $_SESSION['username'] ?? 'Kasir';
+$nama_user = isset($_SESSION["nama_lengkap"]) ? $_SESSION["nama_lengkap"] : "Kasir";
 ?>
 <nav>
     <strong>Rental Outdoor</strong> |
@@ -7,7 +7,10 @@ $nama_user = $_SESSION['nama_lengkap'] ?? $_SESSION['nama'] ?? $_SESSION['userna
     <a href="alat.php">Data Alat</a> |
     <a href="transaksi.php">Kasir</a> |
     <a href="riwayat.php">Riwayat</a> |
-    <span>Halo, <?= htmlspecialchars($nama_user); ?></span> |
-    <a href="logout.php" onclick="return confirm('Yakin ingin logout?')">Logout</a>
+    <span>Halo, <?php echo htmlspecialchars($nama_user); ?></span> |
+    <form class="inline" action="logout.php" method="post" style="display: inline;"
+          onsubmit="return confirm('Yakin ingin logout?');">
+        <button type="submit">Logout</button>
+    </form>
 </nav>
 <hr>
