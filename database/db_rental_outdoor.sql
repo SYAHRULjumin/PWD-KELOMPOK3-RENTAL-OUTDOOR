@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 16, 2026 at 09:48 AM
+-- Generation Time: Dec 27, 2026 at 05:55 AM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.16
 
@@ -84,15 +84,17 @@ CREATE TABLE `users` (
   `id_user` int NOT NULL,
   `username` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
   `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `nama_lengkap` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL
+  `nama_lengkap` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `role` enum('owner','kasir') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'kasir'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id_user`, `username`, `password`, `nama_lengkap`) VALUES
-(1, 'admin', 'admin123', 'Administrator');
+INSERT INTO `users` (`id_user`, `username`, `password`, `nama_lengkap`, `role`) VALUES
+(1, 'admin', 'admin123', 'DEDI CAHYADI', 'owner'),
+(2, 'kasir', 'kasir123', 'HENDRA SETIAWAN', 'kasir');
 
 --
 -- Indexes for dumped tables
@@ -154,7 +156,7 @@ ALTER TABLE `transaksi`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id_user` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_user` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Constraints for dumped tables
