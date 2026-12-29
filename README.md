@@ -3,7 +3,7 @@
 PHP + MySQL (database `db_rental_outdoor`).
 
 ## Anggota
-Syahrul (ketua), Fasya, Pandu
+Syahrul, Fasya, Pandu
 
 ## Cara menjalankan
 1. Salin folder project ke `htdocs`, nyalakan web server dan MySQL.
