@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 27, 2026 at 05:55 AM
+-- Generation Time: Dec 30, 2026 at 03:26 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.16
 
@@ -93,8 +93,8 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id_user`, `username`, `password`, `nama_lengkap`, `role`) VALUES
-(1, 'admin', 'admin123', 'DEDI CAHYADI', 'owner'),
-(2, 'kasir', 'kasir123', 'HENDRA SETIAWAN', 'kasir');
+(1, 'admin', '$2y$10$9JqHBmn1jRx.HbtaYNQcpe4RT3a3kezBzwXxKdGlIqyjxUx98TJw2', 'DEDI CAHYADI', 'owner'),
+(2, 'kasir', '$2y$10$ybcQ4FhT1YgG6qv6ezwkH.Juo/lrOB.HLaIUo52wqHtfHWSSOtwX.', 'HENDRA SETIAWAN', 'kasir');
 
 --
 -- Indexes for dumped tables
