@@ -1,3 +1,4 @@
+
 <?php
 require_once ('koneksi.php');
 require_once ('auth.php');
@@ -13,19 +14,14 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM alat ORDER BY id_alat DESC");
     <title>Data Alat</title>
 </head>
 <body>
-    <h2>Selamat Datang <?= htmlspecialchars($_SESSION['nama_lengkap']); ?></h2>
+
+    <?php include 'navbar.php'; ?>
+
     <h1>Data Alat Rental Outdoor</h1>
 
-    <a href="index.php">
-        <button>Dashboard</button>
-    </a>
     <a href="tambah_alat.php">
         <button>Tambah Alat</button>
     </a>
-
-    <form action="logout.php" method="POST" style="display: inline;" onsubmit="return confirm('Yakin ingin logout?');">
-        <button type="submit">Logout</button>
-    </form>
 
     <br><br>
 
@@ -63,5 +59,6 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM alat ORDER BY id_alat DESC");
         <?php } ?>
     </tbody>
     </table>
+
 </body>
 </html>

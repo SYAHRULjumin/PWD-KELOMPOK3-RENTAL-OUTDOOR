@@ -1,7 +1,6 @@
 <?php
 session_start();
 require_once "koneksi.php";
-// require_once 'auth.php';
 
 if ($_SERVER["REQUEST_METHOD"] != "POST" || !isset($_POST['login'])) {
     header("Location: login.php");
@@ -9,9 +8,15 @@ if ($_SERVER["REQUEST_METHOD"] != "POST" || !isset($_POST['login'])) {
 }
 
 $username = trim($_POST["username"] ?? '');
-$password = $_POST["password"];
+$password = $_POST["password"] ?? '';
 
-$query = "SELECT id_user, username, password, nama_lengkap FROM users WHERE username = ?";
+if ($username === '' || $password === '') {
+    $_SESSION['login_eror'] = "Username dan password wajib diisi.";
+    header("Location: login.php");
+    exit;
+}
+
+$query = "SELECT id_user, username, password, nama_lengkap, role FROM users WHERE username = ?";
 $stmt = mysqli_prepare($koneksi, $query);
 mysqli_stmt_bind_param($stmt, "s", $username);
 mysqli_stmt_execute($stmt);
@@ -26,6 +31,7 @@ if ($user && password_verify($password, $user['password'])) {
     $_SESSION['user_id'] = $user['id_user'];
     $_SESSION['username'] = $user['username'];
     $_SESSION['nama_lengkap'] = $user['nama_lengkap'];
+    $_SESSION['role'] = $user['role'];
 
     header("Location: index.php");
     exit;
