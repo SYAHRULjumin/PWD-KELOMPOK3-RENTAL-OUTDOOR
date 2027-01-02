@@ -28,7 +28,7 @@ $row = mysqli_fetch_assoc($result);
 
     <h2>Edit Data Alat</h2>
 
-    <form action="proses_edit_alat.php" method="POST">
+    <form action="proses_edit_alat.php" method="POST" novalidate>
 
         <input type="hidden" name="id_alat" value="<?= $row['id_alat']; ?>">
 
@@ -52,6 +52,6 @@ $row = mysqli_fetch_assoc($result);
         <a href="alat.php">Kembali</a>
 
     </form>
-
+<script src="assets/validasi.js"></script>
 </body>
 </html>
