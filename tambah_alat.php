@@ -42,7 +42,7 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
         <p class="sukses">Data alat berhasil disimpan.</p>
     <?php } ?>
 
-    <form action="proses_tambah_alat.php" method="post">
+    <form action="proses_tambah_alat.php" method="post" novalidate>
 
         <label for="kode_alat">Kode Alat</label>
         <input type="text" id="kode_alat" name="kode_alat" required>
@@ -54,11 +54,11 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
         <input type="number" id="harga_sewa" name="harga_sewa" min="0" required>
 
         <label for="stok">Stok</label>
-        <input type="number" id="stok" name="stok" min="0" required>
+        <input type="number" id="stok" name="stok">
 
         <button type="submit">Simpan</button>
 
     </form>
-
+<script src="assets/validasi.js"></script>
 </body>
 </html>
